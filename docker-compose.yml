@@ -1,0 +1,16 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: mysql_docker
+    environment:
+      MYSQL_ROOT_PASSWORD: '123'  # ou defina uma senha forte aqui
+      MYSQL_DATABASE: database_docker
+      MYSQL_USER: default
+      MYSQL_PASSWORD: '123'  # ou defina uma senha
+    ports:
+      - "3306:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+
+volumes:
+  db_data:
